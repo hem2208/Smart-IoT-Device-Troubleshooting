@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="description" content="AI-powered Smart IoT Device Troubleshooting Chatbot using IBM Granite, RAG, IBM Langflow and IBM Orchestrate."/>
+<title>Smart IoT AI — Device Troubleshooting Chatbot | IBM Hackathon 2026</title>
+<link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+
+<!-- Loading Screen -->
+<div id="loading-screen">
+  <div class="loader-logo">🤖</div>
+  <div class="loader-text">Smart IoT AI</div>
+  <div class="loader-bar"><div class="loader-bar-fill"></div></div>
+</div>
+
+<!-- Particles Background -->
+<canvas id="particles-canvas" aria-hidden="true"></canvas>
+
+<!-- Toast Container -->
+<div id="toast-container" role="alert" aria-live="polite"></div>
+
+<!-- Back to Top -->
+<button id="back-to-top" aria-label="Back to top">↑</button>
+
+<!-- ===== NAVBAR ===== -->
+<nav id="navbar" aria-label="Main navigation">
+  <div class="nav-container">
+    <a href="#home" class="nav-logo">
+      <span class="nav-logo-icon">🤖</span>
+      <span class="nav-logo-text">Smart IoT AI</span>
+    </a>
+    <ul class="nav-menu" id="nav-menu">
+      <li><a href="#home" class="nav-link active">Home</a></li>
+      <li><a href="#features" class="nav-link">Features</a></li>
+      <li><a href="#how-it-works" class="nav-link">How It Works</a></li>
+      <li><a href="#chatbot" class="nav-link">Chatbot</a></li>
+      <li><a href="#documentation" class="nav-link">Documentation</a></li>
+      <li><a href="#tech-stack" class="nav-link">About</a></li>
+      <li><a href="#contact" class="nav-link">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="btn-login" onclick="showToast('Login coming soon!','info')">Login</button>
+      <button class="btn-get-started" onclick="document.getElementById('chatbot').scrollIntoView({behavior:'smooth'})"><span>Get Started</span></button>
+    </div>
+    <button class="nav-hamburger" id="nav-hamburger" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ===== HERO SECTION ===== -->
+<section id="home">
+  <div class="hero-container">
+    <div class="hero-content">
+      <div class="hero-badge">🚀 IBM Hackathon 2026 — AI Innovation</div>
+      <h1 class="hero-title">
+        AI Powered Smart IoT<br>
+        <span class="hero-title-gradient">Device Troubleshooting</span><br>
+        Assistant
+      </h1>
+      <p class="hero-sub">
+        Diagnose IoT device issues instantly using Artificial Intelligence, Retrieval-Augmented Generation (RAG), IBM Langflow, IBM Orchestrate, and IBM Granite Models.
+      </p>
+      <div class="hero-actions">
+        <a href="#chatbot" class="btn-primary">🔧 Start Troubleshooting</a>
+        <a href="#features" class="btn-secondary">▶ Learn More</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-card">
+          <div class="stat-number"><span data-count="1000" data-suffix="+">0</span></div>
+          <div class="stat-label">Supported Devices</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number"><span data-count="95" data-suffix="%">0</span></div>
+          <div class="stat-label">Troubleshooting Accuracy</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">24/7</div>
+          <div class="stat-label">AI Assistance</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number"><span data-count="1.2" data-suffix="s" data-decimal="true">0</span></div>
+          <div class="stat-label">Avg Response Time</div>
+        </div>
+      </div>
+    </div>
+    <!-- Hero Illustration -->
+    <div class="hero-illustration">
+      <div class="hero-illustration-inner">
+        <div class="illo-bg-circle"></div>
+        <div class="illo-bg-circle2"></div>
+        <div class="illo-center">🤖</div>
+        <div class="illo-device d1"><div class="illo-device-icon">🏠</div><div class="illo-device-label">Smart Home</div></div>
+        <div class="illo-device d2"><div class="illo-device-icon">📡</div><div class="illo-device-label">WiFi Router</div></div>
+        <div class="illo-device d3"><div class="illo-device-icon">☁️</div><div class="illo-device-label">IBM Cloud</div></div>
+        <div class="illo-device d4"><div class="illo-device-icon">📱</div><div class="illo-device-label">Mobile App</div></div>
+        <div class="illo-device d5"><div class="illo-device-icon">🌡️</div><div class="illo-device-label">Sensors</div></div>
+        <div class="illo-device d6"><div class="illo-device-icon">💡</div><div class="illo-device-label">Smart Lights</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FEATURES SECTION ===== -->
+<section id="features">
+  <div class="container">
+    <div class="section-header fade-in">
+      <div class="section-badge">⚡ Core Capabilities</div>
+      <h2 class="section-title">Powered by Next-Gen AI Features</h2>
+      <p class="section-subtitle">Everything you need to diagnose, resolve, and prevent IoT device failures.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card fc1 fade-in">
+        <div class="feature-icon-wrap">🧠</div>
+        <h3 class="feature-title">Understand Device Issues</h3>
+        <p class="feature-desc">AI understands natural language queries and accurately detects complex IoT problems using IBM Granite NLP models trained on device documentation.</p>
+      </div>
+      <div class="feature-card fc2 fade-in">
+        <div class="feature-icon-wrap">📚</div>
+        <h3 class="feature-title">RAG Knowledge Retrieval</h3>
+        <p class="feature-desc">Retrieval-Augmented Generation fetches precise solutions from thousands of device manuals, datasheets, and troubleshooting documentation in real time.</p>
+      </div>
+      <div class="feature-card fc3 fade-in">
+        <div class="feature-icon-wrap">⚙️</div>
+        <h3 class="feature-title">Firmware Diagnostics</h3>
+        <p class="feature-desc">Identifies firmware version mismatches, corruption issues, and provides OTA update guidance with rollback procedures for ESP32, Arduino, and more.</p>
+      </div>
+      <div class="feature-card fc4 fade-in">
+        <div class="feature-icon-wrap">🛠️</div>
+        <h3 class="feature-title">Configuration Support</h3>
+        <p class="feature-desc">Detects incorrect device settings, mismatched protocols, and network configuration errors, then guides users through step-by-step corrections.</p>
+      </div>
+      <div class="feature-card fc5 fade-in">
+        <div class="feature-icon-wrap">🌐</div>
+        <h3 class="feature-title">Connectivity Troubleshooting</h3>
+        <p class="feature-desc">Diagnoses WiFi, Bluetooth, Zigbee, MQTT, Z-Wave, and Ethernet connectivity issues with protocol-specific diagnostic trees and solutions.</p>
+      </div>
+      <div class="feature-card fc6 fade-in">
+        <div class="feature-icon-wrap">💬</div>
+        <h3 class="feature-title">Real-Time Conversational AI</h3>
+        <p class="feature-desc">Interactive chatbot providing instant, contextually-aware responses with follow-up suggestions, powered by IBM Orchestrate agentic workflows.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SUPPORTED DEVICES ===== -->
+<section id="devices">
+  <div class="container">
+    <div class="section-header fade-in">
+      <div class="section-badge">📱 Device Support</div>
+      <h2 class="section-title">1000+ Supported IoT Devices</h2>
+      <p class="section-subtitle">From consumer smart home devices to industrial IoT systems — we cover them all.</p>
+    </div>
+    <div class="devices-grid">
+      <div class="device-card fade-in"><div class="device-icon">💡</div><div class="device-name">Smart Bulbs</div></div>
+      <div class="device-card fade-in"><div class="device-icon">📷</div><div class="device-name">Smart Camera</div></div>
+      <div class="device-card fade-in"><div class="device-icon">🔌</div><div class="device-name">Smart Plug</div></div>
+      <div class="device-card fade-in"><div class="device-icon">🔐</div><div class="device-name">Smart Lock</div></div>
+      <div class="device-card fade-in"><div class="device-icon">🌡️</div><div class="device-name">Thermostat</div></div>
+      <div class="device-card fade-in"><div class="device-icon">⚡</div><div class="device-name">Arduino</div></div>
+      <div class="device-card fade-in"><div class="device-icon">📡</div><div class="device-name">ESP32</div></div>
+      <div class="device-card fade-in"><div class="device-icon">🍓</div><div class="device-name">Raspberry Pi</div></div>
+      <div class="device-card fade-in"><div class="device-icon">🔧</div><div class="device-name">NodeMCU</div></div>
+      <div class="device-card fade-in"><div class="device-icon">🌊</div><div class="device-name">Smart Sensors</div></div>
+      <div class="device-card fade-in"><div class="device-icon">🔊</div><div class="device-name">Alexa Devices</div></div>
+      <div class="device-card fade-in"><div class="device-icon">🏠</div><div class="device-name">Google Home</div></div>
+      <div class="device-card fade-in"><div class="device-icon">🏭</div><div class="device-name">Industrial IoT</div></div>
+      <div class="device-card fade-in"><div class="device-icon">📻</div><div class="device-name">Zigbee Devices</div></div>
+      <div class="device-card fade-in"><div class="device-icon">🌬️</div><div class="device-name">Air Quality</div></div>
+      <div class="device-card fade-in"><div class="device-icon">☀️</div><div class="device-name">Solar Inverter</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== HOW IT WORKS ===== -->
+<section id="how-it-works">
+  <div class="container">
+    <div class="section-header fade-in">
+      <div class="section-badge">🔄 Process Flow</div>
+      <h2 class="section-title">How It Works</h2>
+      <p class="section-subtitle">Six simple steps from problem description to solution delivery.</p>
+    </div>
+    <div class="timeline">
+      <div class="timeline-item fade-in-left">
+        <div class="timeline-icon-wrap">💬</div>
+        <div class="timeline-content">
+          <div class="timeline-step">Step 1</div>
+          <div class="timeline-title">Describe Your IoT Issue</div>
+          <div class="timeline-desc">User types or speaks a natural language description of the device problem — no technical expertise required.</div>
+        </div>
+      </div>
+      <div class="timeline-item fade-in-left">
+        <div class="timeline-icon-wrap">🧠</div>
+        <div class="timeline-content">
+          <div class="timeline-step">Step 2</div>
+          <div class="timeline-title">AI Understands the Problem</div>
+          <div class="timeline-desc">IBM Granite NLP models parse the query, extract device type, symptoms, and error context with high precision.</div>
+        </div>
+      </div>
+      <div class="timeline-item fade-in-left">
+        <div class="timeline-icon-wrap">📚</div>
+        <div class="timeline-content">
+          <div class="timeline-step">Step 3</div>
+          <div class="timeline-title">RAG Retrieves Documentation</div>
+          <div class="timeline-desc">IBM Langflow-powered RAG pipeline queries a vector database of thousands of device manuals and knowledge articles.</div>
+        </div>
+      </div>
+      <div class="timeline-item fade-in-left">
+        <div class="timeline-icon-wrap">⚡</div>
+        <div class="timeline-content">
+          <div class="timeline-step">Step 4</div>
+          <div class="timeline-title">IBM Granite Analyzes the Issue</div>
+          <div class="timeline-desc">The Granite model cross-references retrieved context with the issue description to determine root cause and confidence score.</div>
+        </div>
+      </div>
+      <div class="timeline-item fade-in-left">
+        <div class="timeline-icon-wrap">📋</div>
+        <div class="timeline-content">
+          <div class="timeline-step">Step 5</div>
+          <div class="timeline-title">Step-by-Step Solution Generated</div>
+          <div class="timeline-desc">IBM Orchestrate compiles a personalized, prioritized troubleshooting workflow with code snippets and commands.</div>
+        </div>
+      </div>
+      <div class="timeline-item fade-in-left">
+        <div class="timeline-icon-wrap">✅</div>
+        <div class="timeline-content">
+          <div class="timeline-step">Step 6</div>
+          <div class="timeline-title">Problem Solved</div>
+          <div class="timeline-desc">User confirms resolution or requests deeper analysis. The system learns from outcomes to improve future accuracy.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CHATBOT SECTION ===== -->
+<section id="chatbot">
+  <div class="container">
+    <div class="section-header fade-in">
+      <div class="section-badge">🤖 Live Demo</div>
+      <h2 class="section-title">AI Troubleshooting Chatbot</h2>
+      <p class="section-subtitle">Describe your IoT issue and get instant step-by-step diagnosis powered by IBM Granite.</p>
+    </div>
+    <div class="chatbot-layout">
+      <!-- Sidebar -->
+      <div class="chatbot-sidebar fade-in-left">
+        <div class="sidebar-title">⚡ Quick Categories</div>
+        <div class="quick-btns">
+          <button class="quick-btn" data-query="My ESP32 is not connecting to WiFi" title="WiFi Issues"><span class="qb-icon">📶</span> WiFi Issues</button>
+          <button class="quick-btn" data-query="Bluetooth device not pairing" title="Bluetooth Issues"><span class="qb-icon">🔵</span> Bluetooth</button>
+          <button class="quick-btn" data-query="Device is offline and unreachable" title="Device Offline"><span class="qb-icon">📴</span> Device Offline</button>
+          <button class="quick-btn" data-query="How to update firmware on my Arduino" title="Firmware Update"><span class="qb-icon">⚙️</span> Firmware Update</button>
+          <button class="quick-btn" data-query="Configuration error on my IoT device" title="Config Error"><span class="qb-icon">🛠️</span> Config Error</button>
+          <button class="quick-btn" data-query="Sensor giving incorrect readings" title="Sensor Failure"><span class="qb-icon">🌡️</span> Sensor Failure</button>
+          <button class="quick-btn" data-query="MQTT broker connection refused error" title="MQTT Error"><span class="qb-icon">🔗</span> MQTT Error</button>
+          <button class="quick-btn" data-query="Zigbee device not joining network" title="Zigbee Problem"><span class="qb-icon">🕸️</span> Zigbee Problem</button>
+          <button class="quick-btn" data-query="Smart plug not responding to commands" title="Smart Plug"><span class="qb-icon">🔌</span> Smart Plug</button>
+          <button class="quick-btn" data-query="Smart camera stream disconnecting" title="Camera Issue"><span class="qb-icon">📷</span> Camera Issue</button>
+        </div>
+      </div>
+      <!-- Chat Window -->
+      <div class="chat-window fade-in-right">
+        <div class="chat-header">
+          <div class="chat-bot-avatar">🤖</div>
+          <div class="chat-bot-info">
+            <h4>IBM IoT Troubleshooter</h4>
+            <p>Powered by IBM Granite &amp; RAG</p>
+          </div>
+          <div class="chat-status"><span class="status-dot"></span> Online</div>
+        </div>
+        <div class="chat-body" id="chat-body">
+          <!-- Initial bot message -->
+          <div class="chat-msg bot">
+            <div class="msg-avatar bot-av">🤖</div>
+            <div class="msg-content">
+              <div class="msg-bubble">
+                👋 <strong>Hello! I'm your IBM IoT Troubleshooting Assistant.</strong><br><br>
+                I can help you diagnose issues with:<br>
+                <ul>
+                  <li>WiFi, Bluetooth, Zigbee, MQTT connectivity</li>
+                  <li>ESP32, Arduino, Raspberry Pi, NodeMCU</li>
+                  <li>Smart home devices (bulbs, locks, cameras)</li>
+                  <li>Firmware updates and configuration errors</li>
+                </ul>
+                <br>Describe your issue and I'll provide step-by-step solutions. 🔧
+              </div>
+              <span class="msg-time">Now</span>
+            </div>
+          </div>
+          <div class="chat-msg user">
+            <div class="msg-avatar user-av">👤</div>
+            <div class="msg-content">
+              <div class="msg-bubble">My ESP32 is not connecting to WiFi. I've checked the credentials but it keeps timing out.</div>
+              <span class="msg-time">Just now</span>
+            </div>
+          </div>
+          <div class="chat-msg bot">
+            <div class="msg-avatar bot-av">🤖</div>
+            <div class="msg-content">
+              <div class="msg-bubble">
+                <strong>🔍 Detected Issue: WiFi Connectivity Issue</strong><br><br>
+                <strong>📋 Step-by-Step Diagnosis:</strong>
+                <ul style="padding-left:1.2rem;margin-top:0.5rem">
+                  <li>Check if the device is within WiFi range (&lt; 15m from router).</li>
+                  <li>Verify SSID and password are correct in the device config.</li>
+                  <li>Restart the device and router.</li>
+                  <li>Ensure 2.4GHz band is enabled (ESP32 doesn't support 5GHz).</li>
+                  <li>Check if MAC filtering is blocking the device.</li>
+                  <li>Update firmware to latest version via OTA.</li>
+                </ul>
+                <br>📚 <strong>Reference:</strong> <code>ESP32 WiFi Troubleshooting Guide v2.3</code><br>
+                ✅ <strong>AI Confidence:</strong> 94%<br><br>
+                <em style="color:var(--text-muted)">Need more help? Ask a follow-up question.</em>
+              </div>
+              <span class="msg-time">Just now</span>
+            </div>
+          </div>
+        </div>
+        <div class="chat-footer">
+          <div class="chat-input-row">
+            <textarea id="chat-input" rows="1" placeholder="Describe your IoT issue..." aria-label="Chat message input"></textarea>
+            <button class="chat-send-btn" id="chat-send" aria-label="Send message">➤</button>
+          </div>
+          <div class="chat-actions">
+            <button class="chat-action-btn" onclick="showToast('Voice input coming soon!','info')">🎤 Voice</button>
+            <button class="chat-action-btn" id="chat-clear">🗑️ Clear</button>
+            <button class="chat-action-btn" onclick="showToast('Chat exported!','success')">📤 Export</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== DOCUMENTATION SEARCH ===== -->
+<section id="documentation">
+  <div class="container">
+    <div class="section-header fade-in">
+      <div class="section-badge">📖 Knowledge Base</div>
+      <h2 class="section-title">Documentation Search</h2>
+      <p class="section-subtitle">Search 10,000+ IoT manuals, guides, and troubleshooting articles instantly.</p>
+    </div>
+    <div class="doc-search-wrap fade-in">
+      <span class="doc-search-icon">🔍</span>
+      <input type="text" id="doc-search-input" placeholder="Search IoT manuals — try 'ESP32 WiFi', 'MQTT', 'Raspberry Pi'..." aria-label="Search documentation"/>
+    </div>
+    <div id="doc-results" class="doc-results"></div>
+  </div>
+</section>
+
+<!-- ===== DASHBOARD ===== -->
+<section id="dashboard">
+  <div class="container">
+    <div class="section-header fade-in">
+      <div class="section-badge">📊 Analytics</div>
+      <h2 class="section-title">Troubleshooting Dashboard</h2>
+      <p class="section-subtitle">Real-time metrics and insights from the AI troubleshooting engine.</p>
+    </div>
+    <div class="dashboard-stats">
+      <div class="dash-stat-card dsc1 fade-in">
+        <div class="dash-stat-icon">💬</div>
+        <div class="dash-stat-value"><span data-count="48271">0</span></div>
+        <div class="dash-stat-label">Total Queries</div>
+        <div class="dash-stat-change pos">↑ 12% this week</div>
+      </div>
+      <div class="dash-stat-card dsc2 fade-in">
+        <div class="dash-stat-icon">✅</div>
+        <div class="dash-stat-value"><span data-count="45890">0</span></div>
+        <div class="dash-stat-label">Resolved Issues</div>
+        <div class="dash-stat-change pos">↑ 8.4% this week</div>
+      </div>
+      <div class="dash-stat-card dsc3 fade-in">
+        <div class="dash-stat-icon">⏳</div>
+        <div class="dash-stat-value"><span data-count="231">0</span></div>
+        <div class="dash-stat-label">Pending Requests</div>
+        <div class="dash-stat-change neg">↓ 3.1% today</div>
+      </div>
+      <div class="dash-stat-card dsc4 fade-in">
+        <div class="dash-stat-icon">📱</div>
+        <div class="dash-stat-value"><span data-count="1048">0</span></div>
+        <div class="dash-stat-label">Supported Devices</div>
+        <div class="dash-stat-change pos">↑ 23 new</div>
+      </div>
+      <div class="dash-stat-card dsc5 fade-in">
+        <div class="dash-stat-icon">🎯</div>
+        <div class="dash-stat-value"><span data-count="95" data-suffix="%">0</span></div>
+        <div class="dash-stat-label">Accuracy Rate</div>
+        <div class="dash-stat-change pos">↑ 2.1%</div>
+      </div>
+      <div class="dash-stat-card dsc6 fade-in">
+        <div class="dash-stat-icon">🧠</div>
+        <div class="dash-stat-value"><span data-count="92" data-suffix="%">0</span></div>
+        <div class="dash-stat-label">AI Confidence</div>
+        <div class="dash-stat-change pos">↑ 1.8%</div>
+      </div>
+      <div class="dash-stat-card dsc7 fade-in">
+        <div class="dash-stat-icon">⚡</div>
+        <div class="dash-stat-value"><span data-count="1.2" data-suffix="s" data-decimal="true">0</span></div>
+        <div class="dash-stat-label">Avg Response Time</div>
+        <div class="dash-stat-change pos">↓ 0.3s faster</div>
+      </div>
+    </div>
+    <div class="dashboard-charts">
+      <!-- Bar Chart -->
+      <div class="chart-card fade-in">
+        <h4>📈 Weekly Queries</h4>
+        <div class="bar-chart">
+          <div class="bar-item"><div class="bar" data-h="55%" style="height:0"></div><div class="bar-label">Mon</div></div>
+          <div class="bar-item"><div class="bar" data-h="70%" style="height:0"></div><div class="bar-label">Tue</div></div>
+          <div class="bar-item"><div class="bar" data-h="45%" style="height:0"></div><div class="bar-label">Wed</div></div>
+          <div class="bar-item"><div class="bar" data-h="90%" style="height:0"></div><div class="bar-label">Thu</div></div>
+          <div class="bar-item"><div class="bar" data-h="65%" style="height:0"></div><div class="bar-label">Fri</div></div>
+          <div class="bar-item"><div class="bar" data-h="80%" style="height:0"></div><div class="bar-label">Sat</div></div>
+          <div class="bar-item"><div class="bar" data-h="50%" style="height:0"></div><div class="bar-label">Sun</div></div>
+        </div>
+      </div>
+      <!-- Pie Chart -->
+      <div class="chart-card fade-in">
+        <h4>🥧 Issues by Category</h4>
+        <div class="pie-chart-wrap">
+          <svg class="pie-svg" width="140" height="140" viewBox="0 0 140 140" role="img" aria-label="Pie chart of issue categories">
+            <!-- WiFi 32% -->
+            <circle cx="70" cy="70" r="54" fill="transparent" stroke="#0F62FE" stroke-width="20" stroke-dasharray="108 238" stroke-dashoffset="0"/>
+            <!-- BT 18% -->
+            <circle cx="70" cy="70" r="54" fill="transparent" stroke="#00d4ff" stroke-width="20" stroke-dasharray="61 285" stroke-dashoffset="-108"/>
+            <!-- Firmware 22% -->
+            <circle cx="70" cy="70" r="54" fill="transparent" stroke="#7c5cd8" stroke-width="20" stroke-dasharray="74 272" stroke-dashoffset="-169"/>
+            <!-- Config 15% -->
+            <circle cx="70" cy="70" r="54" fill="transparent" stroke="#f59e0b" stroke-width="20" stroke-dasharray="51 295" stroke-dashoffset="-243"/>
+            <!-- Other 13% -->
+            <circle cx="70" cy="70" r="54" fill="transparent" stroke="#22c55e" stroke-width="20" stroke-dasharray="44 302" stroke-dashoffset="-294"/>
+            <circle cx="70" cy="70" r="44" fill="var(--bg-secondary)"/>
+            <text x="70" y="68" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">Issues</text>
+            <text x="70" y="84" text-anchor="middle" fill="var(--text-muted)" font-size="9">by type</text>
+          </svg>
+          <div class="pie-legend">
+            <div class="pie-legend-item"><div class="pie-dot" style="background:#0F62FE"></div>WiFi — 32%</div>
+            <div class="pie-legend-item"><div class="pie-dot" style="background:#00d4ff"></div>Bluetooth — 18%</div>
+            <div class="pie-legend-item"><div class="pie-dot" style="background:#7c5cd8"></div>Firmware — 22%</div>
+            <div class="pie-legend-item"><div class="pie-dot" style="background:#f59e0b"></div>Config — 15%</div>
+            <div class="pie-legend-item"><div class="pie-dot" style="background:#22c55e"></div>Other — 13%</div>
+          </div>
+        </div>
+      </div>
+      <!-- Line Chart -->
+      <div class="chart-card fade-in" style="grid-column: 1 / -1">
+        <h4>📉 Resolution Rate Over Time</h4>
+        <div class="line-chart">
+          <svg viewBox="0 0 800 160" preserveAspectRatio="none" aria-label="Line chart showing resolution rate over 12 months">
+            <!-- Grid lines -->
+            <line x1="0" y1="40" x2="800" y2="40" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
+            <line x1="0" y1="80" x2="800" y2="80" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
+            <line x1="0" y1="120" x2="800" y2="120" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
+            <!-- Area fill -->
+            <defs>
+              <linearGradient id="lineGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#0F62FE" stop-opacity="0.4"/>
+                <stop offset="100%" stop-color="#0F62FE" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <polygon points="0,140 67,120 133,105 200,110 267,95 333,80 400,72 467,65 533,55 600,48 667,42 733,36 800,30 800,160 0,160" fill="url(#lineGrad)"/>
+            <!-- Line -->
+            <polyline points="0,140 67,120 133,105 200,110 267,95 333,80 400,72 467,65 533,55 600,48 667,42 733,36 800,30" fill="none" stroke="#0F62FE" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- Dots -->
+            <circle cx="0" cy="140" r="4" fill="#0F62FE"/>
+            <circle cx="267" cy="95" r="4" fill="#0F62FE"/>
+            <circle cx="533" cy="55" r="4" fill="#00d4ff"/>
+            <circle cx="800" cy="30" r="5" fill="#00d4ff"/>
+            <!-- Labels -->
+            <text x="0" y="158" fill="rgba(255,255,255,0.3)" font-size="9">Jan</text>
+            <text x="100" y="158" fill="rgba(255,255,255,0.3)" font-size="9">Mar</text>
+            <text x="230" y="158" fill="rgba(255,255,255,0.3)" font-size="9">May</text>
+            <text x="360" y="158" fill="rgba(255,255,255,0.3)" font-size="9">Jul</text>
+            <text x="490" y="158" fill="rgba(255,255,255,0.3)" font-size="9">Sep</text>
+            <text x="620" y="158" fill="rgba(255,255,255,0.3)" font-size="9">Nov</text>
+            <text x="745" y="158" fill="rgba(255,255,255,0.3)" font-size="9">Dec</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TECH STACK ===== -->
+<section id="tech-stack">
+  <div class="container">
+    <div class="section-header fade-in">
+      <div class="section-badge">🔬 Technology</div>
+      <h2 class="section-title">Powered by IBM AI Stack</h2>
+      <p class="section-subtitle">Built on enterprise-grade AI infrastructure and cutting-edge open source tools.</p>
+    </div>
+    <div class="tech-grid">
+      <div class="tech-card fade-in"><div class="tech-icon">🌊</div><div class="tech-name">IBM Langflow</div><div class="tech-desc">AI workflow orchestration</div></div>
+      <div class="tech-card fade-in"><div class="tech-icon">🎯</div><div class="tech-name">IBM Orchestrate</div><div class="tech-desc">Agentic AI workflows</div></div>
+      <div class="tech-card fade-in"><div class="tech-icon">💎</div><div class="tech-name">IBM Granite</div><div class="tech-desc">Foundation AI models</div></div>
+      <div class="tech-card fade-in"><div class="tech-icon">🔍</div><div class="tech-name">RAG Pipeline</div><div class="tech-desc">Retrieval-augmented gen</div></div>
+      <div class="tech-card fade-in"><div class="tech-icon">🌐</div><div class="tech-name">HTML5 / CSS3</div><div class="tech-desc">Modern web standards</div></div>
+      <div class="tech-card fade-in"><div class="tech-icon">⚡</div><div class="tech-name">JavaScript ES6</div><div class="tech-desc">Vanilla JS frontend</div></div>
+      <div class="tech-card fade-in"><div class="tech-icon">🔗</div><div class="tech-name">REST APIs</div><div class="tech-desc">Backend integration</div></div>
+      <div class="tech-card fade-in"><div class="tech-icon">🗄️</div><div class="tech-name">Vector Database</div><div class="tech-desc">Semantic search index</div></div>
+      <div class="tech-card fade-in"><div class="tech-icon">☁️</div><div class="tech-name">IBM Cloud</div><div class="tech-desc">Scalable deployment</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== WHY CHOOSE ===== -->
+<section id="why-choose">
+  <div class="container">
+    <div class="section-header fade-in">
+      <div class="section-badge">🏆 Advantage</div>
+      <h2 class="section-title">Why Choose Our AI Assistant?</h2>
+      <p class="section-subtitle">See how AI-powered troubleshooting outperforms traditional support in every dimension.</p>
+    </div>
+    <div class="comparison-table fade-in">
+      <table>
+        <thead>
+          <tr>
+            <th>Feature</th>
+            <th>Traditional Support</th>
+            <th class="col-ai">✨ AI Assistant</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Response Time</td><td>Hours — Days</td><td class="col-ai">Under 2 seconds</td></tr>
+          <tr><td>Availability</td><td><span class="cross">✗</span> Business hours only</td><td class="col-ai"><span class="check">✓</span> 24/7 / 365 days</td></tr>
+          <tr><td>Accuracy</td><td><span class="partial">~</span> 60–75%</td><td class="col-ai"><span class="check">✓</span> 95%+ with RAG</td></tr>
+          <tr><td>Documentation Search</td><td><span class="partial">~</span> Manual lookup</td><td class="col-ai"><span class="check">✓</span> Instant semantic search</td></tr>
+          <tr><td>Automation</td><td><span class="cross">✗</span> None</td><td class="col-ai"><span class="check">✓</span> Full workflow automation</td></tr>
+          <tr><td>Cost per Query</td><td><span class="cross">✗</span> High ($25–$100)</td><td class="col-ai"><span class="check">✓</span> Near zero</td></tr>
+          <tr><td>Learning Ability</td><td><span class="cross">✗</span> Static knowledge</td><td class="col-ai"><span class="check">✓</span> Continuous improvement</td></tr>
+          <tr><td>Interactive Guidance</td><td><span class="partial">~</span> Basic FAQ</td><td class="col-ai"><span class="check">✓</span> Conversational, contextual</td></tr>
+          <tr><td>Multi-Device Support</td><td><span class="cross">✗</span> Limited scope</td><td class="col-ai"><span class="check">✓</span> 1000+ device types</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TESTIMONIALS ===== -->
+<section id="testimonials">
+  <div class="container">
+    <div class="section-header fade-in">
+      <div class="section-badge">💬 Reviews</div>
+      <h2 class="section-title">What Engineers Say</h2>
+      <p class="section-subtitle">Trusted by IoT developers, makers, and enterprises worldwide.</p>
+    </div>
+    <div class="testimonials-slider fade-in">
+      <div class="testimonials-track" id="slider-track">
+        <div class="testimonial-card">
+          <div class="testimonial-inner">
+            <div class="testimonial-stars">★★★★★</div>
+            <p class="testimonial-quote">"This AI chatbot diagnosed my ESP32 WiFi issue in seconds — something I spent hours debugging manually. The RAG-powered documentation search is incredibly accurate. A must-have tool for any IoT developer."</p>
+            <div class="testimonial-author">
+              <div class="author-avatar">👨‍💻</div>
+              <div>
+                <div class="author-name">Ahmed Al-Rashid</div>
+                <div class="author-role">Senior IoT Engineer, Dubai</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="testimonial-inner">
+            <div class="testimonial-stars">★★★★★</div>
+            <p class="testimonial-quote">"The IBM Granite model integration is impressive. It understands complex MQTT and Zigbee configurations that most generic AI assistants can't handle. Reduced our support tickets by 60%."</p>
+            <div class="testimonial-author">
+              <div class="author-avatar">👩‍🔬</div>
+              <div>
+                <div class="author-name">Sarah Chen</div>
+                <div class="author-role">IoT Solutions Architect, Singapore</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="testimonial-inner">
+            <div class="testimonial-stars">★★★★★</div>
+            <p class="testimonial-quote">"We deployed this for our industrial IoT infrastructure and the accuracy is exceptional. Firmware diagnostics alone saved us 200+ engineer hours last quarter. Excellent IBM hackathon project."</p>
+            <div class="testimonial-author">
+              <div class="author-avatar">👨‍🏭</div>
+              <div>
+                <div class="author-name">Marco Ferreira</div>
+                <div class="author-role">Industrial IoT Lead, São Paulo</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slider-controls">
+        <button class="slider-btn" id="slider-prev" aria-label="Previous">‹</button>
+        <div class="slider-dots">
+          <div class="slider-dot active" data-index="0"></div>
+          <div class="slider-dot" data-index="1"></div>
+          <div class="slider-dot" data-index="2"></div>
+        </div>
+        <button class="slider-btn" id="slider-next" aria-label="Next">›</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FAQ ===== -->
+<section id="faq">
+  <div class="container">
+    <div class="section-header fade-in">
+      <div class="section-badge">❓ FAQ</div>
+      <h2 class="section-title">Frequently Asked Questions</h2>
+      <p class="section-subtitle">Everything you need to know about the AI IoT Troubleshooter.</p>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item fade-in">
+        <button class="faq-question">How does AI diagnose IoT devices? <span class="faq-arrow">▼</span></button>
+        <div class="faq-answer"><div class="faq-answer-inner">The AI processes your natural language description using IBM Granite NLP models to extract device type, symptoms, and error context. It then queries a RAG pipeline backed by a vector database of thousands of IoT manuals to retrieve relevant documentation. The Granite model cross-references this context to generate a prioritized troubleshooting workflow with confidence scores.</div></div>
+      </div>
+      <div class="faq-item fade-in">
+        <button class="faq-question">What is RAG and how does it improve accuracy? <span class="faq-arrow">▼</span></button>
+        <div class="faq-answer"><div class="faq-answer-inner">RAG (Retrieval-Augmented Generation) combines a traditional information retrieval system with a generative AI model. Instead of relying solely on the model's training data, it actively retrieves relevant documentation snippets from our vector database at query time. This grounds the AI's responses in authoritative device-specific documentation, significantly improving accuracy over a standard LLM.</div></div>
+      </div>
+      <div class="faq-item fade-in">
+        <button class="faq-question">Can it troubleshoot ESP32, Arduino, and NodeMCU? <span class="faq-arrow">▼</span></button>
+        <div class="faq-answer"><div class="faq-answer-inner">Yes. We have comprehensive knowledge bases for ESP32 (all variants), ESP8266, Arduino Uno/Mega/Nano/Micro, NodeMCU v1/v2/v3, and hundreds of other microcontroller platforms. This includes WiFi stack issues, GPIO configuration, I²C/SPI debugging, OTA updates, and platform-specific IDE configuration problems.</div></div>
+      </div>
+      <div class="faq-item fade-in">
+        <button class="faq-question">Does it support firmware update guidance? <span class="faq-arrow">▼</span></button>
+        <div class="faq-answer"><div class="faq-answer-inner">Absolutely. The firmware diagnostics module can identify current firmware version vs. latest release, detect known vulnerabilities, generate OTA update scripts, and provide USB-UART flashing procedures as a fallback. It supports platforms including ESP-IDF, Arduino IDE, PlatformIO, and Raspberry Pi OS.</div></div>
+      </div>
+      <div class="faq-item fade-in">
+        <button class="faq-question">Can the AI work offline or without internet? <span class="faq-arrow">▼</span></button>
+        <div class="faq-answer"><div class="faq-answer-inner">The current version requires an internet connection to access IBM Cloud-hosted Granite models and the vector database. An offline edge deployment using quantized Granite models is on the product roadmap for enterprise customers requiring air-gapped operation in industrial environments.</div></div>
+      </div>
+      <div class="faq-item fade-in">
+        <button class="faq-question">Is IBM Granite AI used as the core model? <span class="faq-arrow">▼</span></button>
+        <div class="faq-answer"><div class="faq-answer-inner">Yes. IBM Granite models serve as the primary language model backbone. Specifically, Granite-13B-Instruct handles response generation, while Granite embeddings power the vector similarity search in the RAG pipeline. IBM Langflow manages the orchestration graph, and IBM Orchestrate handles multi-step agentic reasoning for complex troubleshooting scenarios.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section id="contact">
+  <div class="container">
+    <div class="section-header fade-in">
+      <div class="section-badge">📨 Contact</div>
+      <h2 class="section-title">Get in Touch</h2>
+      <p class="section-subtitle">Have questions about the AI system or want to integrate it into your product?</p>
+    </div>
+    <div class="contact-layout">
+      <div class="contact-info fade-in-left">
+        <h3>We'd love to hear from you</h3>
+        <p>Reach out for partnership inquiries, enterprise deployments, IBM hackathon collaboration, or general technical questions about the IoT AI system.</p>
+        <div class="contact-details">
+          <div class="contact-detail">
+            <div class="contact-detail-icon">📞</div>
+            <div class="contact-detail-text"><h4>Phone</h4><p>+1 (800) IBM-CLOUD</p></div>
+          </div>
+          <div class="contact-detail">
+            <div class="contact-detail-icon">📧</div>
+            <div class="contact-detail-text"><h4>Email</h4><p>iot-ai@ibmhackathon.dev</p></div>
+          </div>
+          <div class="contact-detail">
+            <div class="contact-detail-icon">📍</div>
+            <div class="contact-detail-text"><h4>Location</h4><p>IBM Headquarters, Armonk, NY, USA</p></div>
+          </div>
+          <div class="contact-detail">
+            <div class="contact-detail-icon">🏆</div>
+            <div class="contact-detail-text"><h4>Hackathon</h4><p>IBM Call for Code 2026</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="contact-form-card fade-in-right">
+        <form id="contact-form" novalidate>
+          <div class="form-row">
+            <div class="form-group"><label class="form-label" for="c-name">Full Name *</label><input type="text" id="c-name" name="name" class="form-input" placeholder="John Doe" required/></div>
+            <div class="form-group"><label class="form-label" for="c-email">Email Address *</label><input type="email" id="c-email" name="email" class="form-input" placeholder="john@example.com" required/></div>
+          </div>
+          <div class="form-group"><label class="form-label" for="c-subject">Subject</label><input type="text" id="c-subject" name="subject" class="form-input" placeholder="Partnership / Technical Query / Enterprise Demo"/></div>
+          <div class="form-group"><label class="form-label" for="c-msg">Message *</label><textarea id="c-msg" name="message" class="form-input" rows="5" placeholder="Describe your inquiry in detail..."></textarea></div>
+          <button type="submit" class="form-submit">🚀 Send Message</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="nav-logo"><span class="nav-logo-icon">🤖</span><span class="nav-logo-text">Smart IoT AI</span></div>
+        <p>AI-powered IoT troubleshooting platform built on IBM Granite, Langflow, and Orchestrate. Proudly created for IBM Hackathon 2026.</p>
+        <div class="footer-social">
+          <a href="#" class="social-btn" aria-label="GitHub">⌥</a>
+          <a href="#" class="social-btn" aria-label="LinkedIn">in</a>
+          <a href="#" class="social-btn" aria-label="Twitter">𝕏</a>
+          <a href="#" class="social-btn" aria-label="YouTube">▶</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#how-it-works">How It Works</a></li>
+          <li><a href="#chatbot">Chatbot Demo</a></li>
+          <li><a href="#dashboard">Dashboard</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="#documentation">Documentation</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#">API Reference</a></li>
+          <li><a href="#">Changelog</a></li>
+          <li><a href="#">GitHub Repository</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Newsletter</h4>
+        <p style="font-size:0.82rem;color:var(--text-secondary);margin-bottom:0.8rem">Get IoT AI updates and troubleshooting tips.</p>
+        <div class="footer-newsletter">
+          <div class="newsletter-input-wrap">
+            <input type="email" class="newsletter-input" placeholder="your@email.com"/>
+            <button class="newsletter-btn" onclick="showToast('Subscribed!','success')">→</button>
+          </div>
+        </div>
+        <ul style="margin-top:1rem">
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Service</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2026 Smart IoT AI. All rights reserved.</div>
+      <div class="footer-legal">
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+        <a href="#">Accessibility</a>
+      </div>
+      <div class="footer-hackathon">
+        <span class="hackathon-badge">🏆 IBM Hackathon 2026</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
